@@ -29,7 +29,7 @@ except the filter, which keeps the last list the app sent.
 - With the adult filter on, it asks AdGuard's public family DNS resolver
   (`family.adguard-dns.com`) whether a hostname is adult. Only the hostname is sent,
   and each answer is cached for a day.
-- Nothing else leaves the browser. No analytics, no account.
+- Nothing else leaves the browser. No analytics, no account. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Permissions
 
