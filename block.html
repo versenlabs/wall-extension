@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE WALL</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; } /* beats .row's display:flex, so hidden rows truly hide */
+  html, body { height: 100%; }
+  body {
+    background: #0a0a0c;
+    color: #e8e6e0;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(rgba(255,0,0,0) 40%, rgba(255,0,0,0.35) 100%);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 26px;
+    padding: 32px;
+    max-width: 640px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e8e6e0;
+    box-shadow: 0 0 12px rgba(232,230,224,0.6);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.7); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+  #siteLine {
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+  }
+  #status {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    opacity: 0.55;
+    min-height: 16px;
+    line-height: 16px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  #balanceLine {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+  }
+  #creditRow { flex-direction: column; gap: 18px; }
+  #spendMinutes {
+    font-family: inherit;
+    font-size: 14px;
+    color: #e8e6e0;
+    background: transparent;
+    border: 1px solid rgba(232,230,224,0.25);
+    padding: 12px 10px;
+    width: 84px;
+    text-align: right;
+  }
+  #spendMinutes:focus { outline: none; border-color: rgba(232,230,224,0.6); }
+  #creditRow .unit {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    opacity: 0.5;
+    margin-left: -8px;
+  }
+  #stareBtn {
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(232,230,224,0.75);
+    background: transparent;
+    border: 1px solid rgba(232,230,224,0.25);
+    padding: 15px 34px;
+    cursor: pointer;
+    transition: border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+  }
+  #stareBtn:hover:not(:disabled) {
+    border-color: rgba(232,230,224,0.6);
+    color: #e8e6e0;
+  }
+  #stareBtn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  #notnow {
+    position: fixed;
+    right: 22px;
+    bottom: 18px;
+    z-index: 1;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #e8e6e0;
+    opacity: 0.35;
+    text-decoration: none;
+    transition: opacity 120ms ease;
+  }
+  #notnow:hover { opacity: 0.8; }
+</style>
+</head>
+<body>
+  <div id="vignette"></div>
+  <main>
+    <div class="dot"></div>
+    <h1>THE WALL</h1>
+    <p id="siteLine"><span id="siteName"></span> is behind the wall.</p>
+    <p id="status"></p>
+    <div class="row" id="stareRow">
+      <button id="stareBtn" type="button" disabled>STARE TO PASS</button>
+    </div>
+    <div class="row" id="creditRow" hidden>
+      <p id="balanceLine"></p>
+      <div class="row">
+        <button id="spendBtn" type="button" disabled>SPEND</button>
+        <input id="spendMinutes" type="number" min="1" max="240">
+        <span class="unit">min &amp; pass</span>
+      </div>
+    </div>
+  </main>
+  <a id="notnow" href="#">not now</a>
+  <script src="block.js"></script>
+</body>
+</html>
